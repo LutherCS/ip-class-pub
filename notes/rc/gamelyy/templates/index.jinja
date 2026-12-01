@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamelYY</title>
+    <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1 class="title">Welcome to GamelYY</h1>
+        </div>
+    </header>
+    <nav class="navbar container" role="navigation" aria-label="main navigation">
+        <div class="navbar-start">
+            <div class="navbar-item">
+                <a href='{{ url_for("main.index") }}'>Home</a>
+            </div>
+        </div>
+        <div class="navbar-end">
+            <div class="navbar-item">
+                {% if current_user.is_authenticated %}
+                    <a href='{{ url_for("auth.logout") }}' role="button" class="button is-warning">Log out</a>
+                {% else %}
+                    <a href='{{ url_for("auth.signup") }}' role="button" class="button is-info">Sign up</a>
+                    <a href='{{ url_for("auth.login") }}' role="button" class="button is-info">Log in</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <div class="container is-fullwidth p-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="has-background-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+    <main class="container">
+        <div class="container">
+            {% block form %}
+                {% if new_game is defined %}
+                    <form id="gameForm" method="post" action="/add">
+                        <div class="field">
+                            {{ new_game.title.label(class="label") }}
+                            <div class="control">
+                                {{ new_game.title(class="input", placeholder="Enter the title", id="titleInput") }}
+                            </div>
+                        </div>
+                        <div class="field">
+                            {{ new_game.rating.label(class="label") }}
+                            <div class="radios">
+                                {% for rat_val, rat_text in new_game.rating.choices %}
+                                    <label class="radio">
+                                        <input type="radio" name="rating" value={{ rat_value }}>
+                                        {{ rat_text }}
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control">
+                                <button class="button is-link is-fullwidth" id="addGameButton">Add game</button>
+                            </div>
+                    </form>
+                {% endif %}
+            {% endblock form %}
+        </div>
+        {% block content %}
+        {% endblock content %}
+    </main>
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
