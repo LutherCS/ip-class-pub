@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
 """
 Test the routes
 
 @authors: Roman Yasinovskyy
-@version: 2025.12
+@version: 2026.12
 """
 
 import pathlib
@@ -11,8 +10,8 @@ import sys
 from importlib import util
 from urllib.parse import unquote
 
-from flask.testing import FlaskClient
 import pytest
+from flask.testing import FlaskClient
 
 try:
     util.find_spec("exercises." + pathlib.Path(__file__).parts[-2], "authorization")
@@ -26,9 +25,8 @@ finally:
 def fixture_client():
     """Create the client fixture"""
     app = create_app()
-    with app.test_client() as test_client:
-        with app.app_context():
-            yield test_client
+    with app.test_client() as test_client, app.app_context():
+        yield test_client
 
 
 def test_main_route(client: FlaskClient) -> None:

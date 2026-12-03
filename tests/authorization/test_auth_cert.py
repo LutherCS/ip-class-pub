@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
 """
 Test the certificate
 
 @authors: Roman Yasinovskyy
-@version: 2025.12
+@version: 2026.12
 """
 
 import pathlib
@@ -33,9 +32,9 @@ def test_certificate_content() -> None:
         NameOID.STATE_OR_PROVINCE_NAME: "Iowa",
         NameOID.LOCALITY_NAME: "Decorah",
         NameOID.ORGANIZATION_NAME: "CS330",
-        NameOID.ORGANIZATIONAL_UNIT_NAME: "2025FA",
+        NameOID.ORGANIZATIONAL_UNIT_NAME: "2026FA",
         NameOID.COMMON_NAME: "Norse Panda",
-        NameOID.EMAIL_ADDRESS: "panda@example.com",
+        NameOID.EMAIL_ADDRESS: "panda@nor.se",
     }
     cert_file = "exercises/authorization/panda/ssl/certs/selfsigned330.crt"
     with open(cert_file) as f:
@@ -44,16 +43,13 @@ def test_certificate_content() -> None:
         assert cert_dict.issuer.get_attributes_for_oid(attrib)[0].value == expected_value
 
 
+@pytest.mark.skip(reason="Redundant")
 def test_certificate_text() -> None:
-    """Check cert data using openssl
-
-    Relies on text parsing
-    :url: https://stackoverflow.com/questions/16899247/how-can-i-decode-a-ssl-certificate-using-python
-    """
+    """Check cert data using openssl output"""
     cert_file = "exercises/authorization/panda/ssl/certs/selfsigned330.crt"
     cert_txt = subprocess.check_output(["openssl", "x509", "-text", "-noout", "-in", cert_file])
     cert_issuer = {
-        item.split(" = ")[0].strip(): item.split(" = ")[1]
+        item.split("=")[0].strip(): item.split("=")[1]
         for item in cert_txt.decode(encoding="utf-8").split("\n")[6].strip()[7:].split(",")
     }
     assert {
@@ -61,7 +57,7 @@ def test_certificate_text() -> None:
         "ST": "Iowa",
         "L": "Decorah",
         "O": "CS330",
-        "OU": "2025FA",
+        "OU": "2026FA",
     }.items() <= cert_issuer.items()
 
 
@@ -70,7 +66,7 @@ def test_certificate_content_hack() -> None:
     """Check cert data
     Relies on an undocumented functionality
 
-    :url: https://stackoverflow.com/questions/16899247/how-can-i-decode-a-ssl-certificate-using-python
+    https://stackoverflow.com/questions/16899247/how-can-i-decode-a-ssl-certificate-using-python
     """
     cert_file = "exercises/authorization/panda/ssl/certs/selfsigned330.crt"
     cert_dict = ssl._ssl._test_decode_cert(cert_file)
@@ -78,9 +74,9 @@ def test_certificate_content_hack() -> None:
     assert cert_dict["issuer"][1][0] == ("stateOrProvinceName", "Iowa")
     assert cert_dict["issuer"][2][0] == ("localityName", "Decorah")
     assert cert_dict["issuer"][3][0] == ("organizationName", "CS330")
-    assert cert_dict["issuer"][4][0] == ("organizationalUnitName", "2025FA")
+    assert cert_dict["issuer"][4][0] == ("organizationalUnitName", "2026FA")
     assert cert_dict["issuer"][5][0] == ("commonName", "Norse Panda")
-    assert cert_dict["issuer"][6][0] == ("emailAddress", "panda@example.com")
+    assert cert_dict["issuer"][6][0] == ("emailAddress", "panda@nor.se")
 
 
 if __name__ == "__main__":

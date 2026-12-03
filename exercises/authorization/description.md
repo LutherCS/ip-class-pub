@@ -25,9 +25,9 @@ Your certificate should be similar to *norse-panda* and contain the following da
 - State name: **Iowa**
 - Locality Name: **Decorah**
 - Organization Name: **CS330**
-- Organizational Unit Name: **2025FA**
-- Common Name: **your first name**
-- Email Address: optional
+- Organizational Unit Name: **2026FA**
+- Common Name: **Norse Panda**
+- Email Address: **panda@nor.se**
 
 Both DigitalOcean and Grinberg use basically the same command:
 
@@ -43,9 +43,9 @@ This command shows the certificate issuer and the output must contain the inform
 
 ```bash
 $ openssl x509 --noout -text -in panda/ssl/certs/selfsigned330.crt | grep Issuer
-Issuer: C = US, ST = Iowa, L = Decorah, O = CS330, OU = 2025FA, CN = Norse Panda, emailAddress = panda@example.com
+Issuer: C=US, ST=Iowa, L=Decorah, O=CS330, OU=2026FA, CN=Norse Panda, emailAddress=panda@nor.se
 $ openssl x509 --noout -text -in panda/ssl/certs/selfsigned330.crt | grep Issuer | cut -d , -f 6
-CN = Norse Panda
+ CN=Norse Panda
 ```
 
 ![Self-signed cert](norse-panda.png)
@@ -70,6 +70,9 @@ FLASK_RUN_KEY="panda/ssl/private/selfsigned330.key"
 
 Follow the [RealPython tutorial](https://realpython.com/flask-google-login/) to enable OAuth and get access to basic user information.
 Note that the structure of your application is going to differ from the one described in the tutorial.
+
+Alternatively, use [Flask-Dance](https://flask-dance.readthedocs.io/en/latest/) to enable Google OAuth.
+This option integrates seamlessly with an existing authentication routes and may be preferable for our purposes.
 
 The result should look as follows:
 

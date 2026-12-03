@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
 """
 Test the models
 
 @authors: Roman Yasinovskyy
-@version: 2025.12
+@version: 2026.12
 """
 
 import datetime
@@ -24,14 +23,14 @@ finally:
 @pytest.mark.parametrize(
     "google_id, email, name, picture",
     [
-        ("330", "panda@example.com", "Norse Panda", "https://"),
+        ("330", "panda@nor.se", "Norse Panda", "https://"),
         ("1", "alice@example.com", "Aardvark Alice", "https://"),
         ("2", "bob@example.com", "Beaver Bob", "https://"),
     ],
 )
 def test_create_user(freezer, google_id: str, email: str, name: str, picture: str) -> None:
     """Create a user"""
-    freezer.move_to("2025-12-9")
+    freezer.move_to("2026-12-8")
     user = User()
     user.id = google_id
     user.email = email
@@ -42,7 +41,7 @@ def test_create_user(freezer, google_id: str, email: str, name: str, picture: st
     assert user.email == email
     assert user.name == name
     assert user.picture == picture
-    assert user.registered == datetime.datetime(2025, 12, 9)
+    assert user.registered == datetime.datetime(2026, 12, 8)
 
 
 if __name__ == "__main__":

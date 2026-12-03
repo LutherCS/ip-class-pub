@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
 """
 PandAuth authentication
 
 @author:
-@version: 2025.12
+@version: 2026.12
 """
 
 import datetime

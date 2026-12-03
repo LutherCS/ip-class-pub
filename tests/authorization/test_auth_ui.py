@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
 """
 Test the user interface
 
 @authors: Roman Yasinovskyy
-@version: 2025.12
+@version: 2026.12
 """
 
 import os
